@@ -8,12 +8,26 @@ import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { ConversionType } from '@/lib/conversions';
 
+function getSupportUrl(value?: string): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+const supportUrl = getSupportUrl(process.env.NEXT_PUBLIC_GHOST_SUPPORT_URL);
+
 export default function ConverterEngine({ conversion }: { conversion: ConversionType }) {
   const [isConverting, setIsConverting] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [convertedFiles, setConvertedFiles] = useState<{name: string, url: string}[]>([]);
   
+  const [hasDownloaded, setHasDownloaded] = useState(false);
+
   const ffmpegRef = useRef<FFmpeg | null>(null);
 
   // Initialize FFmpeg on component mount (lazy load)
@@ -239,6 +253,7 @@ export default function ConverterEngine({ conversion }: { conversion: Conversion
                 <a 
                   href={file.url} 
                   download={file.name}
+                  onClick={() => setHasDownloaded(true)}
                   className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition"
                 >
                   Download <ArrowRight size={16} />
@@ -246,6 +261,15 @@ export default function ConverterEngine({ conversion }: { conversion: Conversion
               </div>
             ))}
           </div>
+          {supportUrl && hasDownloaded && (
+            <p className="mt-5 text-sm text-slate-600">
+              Found this useful?{' '}
+              <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-blue-700 underline underline-offset-2">
+                Support Ghost Converter
+              </a>
+              . Conversions are always free.
+            </p>
+          )}
         </div>
       )}
     </div>
