@@ -77,3 +77,6 @@ vercel --prod
 ```
 
 The site is deployed from this repo to Vercel, serving `ghostconverter.app`.
+## Optional support link
+
+Set `NEXT_PUBLIC_GHOST_SUPPORT_URL` to the public HTTPS URL of the hosted support page and redeploy. Without it, the link is hidden. With it, the link appears below the conversion results after a visitor clicks Download. No file data is sent to the payment page.

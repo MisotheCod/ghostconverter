@@ -1,20 +1,26 @@
 import { supportedConversions, getConversionBySlug } from "@/lib/conversions";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { Lock, Zap, Shield } from "lucide-react";
+import { Lock, Shield } from "lucide-react";
 import Link from "next/link";
 import ConverterWrapper from "@/components/ConverterWrapper";
 
 type Props = {
-  params: {
-    tool: string;
-  };
+  params: Promise<{ tool: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paramsData = await params
   const conversion = getConversionBySlug(paramsData.tool);
   if (!conversion) return {};
+
+  if (paramsData.tool === "png-to-webp") {
+    return {
+      title: "PNG to WebP Converter (Free, No Uploads) | GhostConverter",
+      description: "Convert PNG images to WebP for free. Drop in your PNGs and download WebP files directly in your browser. No uploads, account, or watermark.",
+      alternates: { canonical: "https://www.ghostconverter.app/png-to-webp" },
+    };
+  }
 
   const From = conversion.from.toUpperCase();
   const To = conversion.to.toUpperCase();
