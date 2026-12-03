@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, Shield, Infinity, BanknoteX, AlertTriangle, Ghost, Zap } from "lucide-react";
 import { supportedConversions } from "@/lib/conversions";
 import FormatSelector from "@/components/FormatSelector";
 import { ThemeToggle } from "@/components/ThemeToggle";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const images = supportedConversions.filter(c => c.category === 'image');

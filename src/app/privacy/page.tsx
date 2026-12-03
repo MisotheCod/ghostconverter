@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy | GhostConverter",
   description:
     "How GhostConverter handles your privacy. Files are converted entirely in your browser and never uploaded to any server.",

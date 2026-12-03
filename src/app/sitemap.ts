@@ -1,20 +1,12 @@
 import type { MetadataRoute } from "next";
 import { supportedConversions } from "@/lib/conversions";
-
-const BASE = "https://www.ghostconverter.app";
-const NOW = new Date();
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const tools = supportedConversions.map((c) => ({
-    url: `${BASE}/${c.from}-to-${c.to}`,
-    lastModified: NOW,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
   return [
-    { url: BASE, lastModified: NOW, changeFrequency: "weekly" as const, priority: 1.0 },
-    { url: `${BASE}/privacy`, lastModified: NOW, changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${BASE}/terms`, lastModified: NOW, changeFrequency: "monthly" as const, priority: 0.3 },
-    ...tools,
+    { url: `${siteUrl}/` },
+    ...supportedConversions.map(({ from, to }) => ({ url: `${siteUrl}/${from}-to-${to}` })),
+    { url: `${siteUrl}/privacy` },
+    { url: `${siteUrl}/terms` },
   ];
 }
