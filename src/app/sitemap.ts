@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${siteUrl}/` },
+    { url: siteUrl },
     ...supportedConversions.map(({ from, to }) => ({ url: `${siteUrl}/${from}-to-${to}` })),
     { url: `${siteUrl}/privacy` },
     { url: `${siteUrl}/terms` },
