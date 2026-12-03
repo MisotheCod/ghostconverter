@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service | GhostConverter",
   description:
     "The terms governing your use of GhostConverter, a free client-side file conversion service.",

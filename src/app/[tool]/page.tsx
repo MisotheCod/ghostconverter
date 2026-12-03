@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: "PNG to WebP Converter (Free, No Uploads) | GhostConverter",
       description: "Convert PNG images to WebP for free. Drop in your PNGs and download WebP files directly in your browser. No uploads, account, or watermark.",
-      alternates: { canonical: "https://www.ghostconverter.app/png-to-webp" },
+      alternates: { canonical: "/png-to-webp" },
     };
   }
 
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Convert ${From} to ${To} Free Online | No Limits, Zero Server | GhostConverter`,
+    alternates: { canonical: `/${conversion.from}-to-${conversion.to}` },
     description: conversion.description + " 100% Client-side processing means your files never leave your computer. Unlimited file size, totally free.",
   };
 }
@@ -88,6 +89,29 @@ export default async function ToolPage({ params }: Props) {
         <div className="max-w-2xl mx-auto">
           <ConverterWrapper conversion={conversion} />
         </div>
+
+        {paramsData.tool === "png-to-webp" && (
+          <section aria-labelledby="png-webp-guide" className="max-w-2xl mx-auto mt-12 text-left">
+            <h2 id="png-webp-guide" className="text-2xl font-bold mb-3">How to convert PNG to WebP</h2>
+            <ol className="list-decimal pl-5 space-y-2 text-slate-700">
+              <li>Click the file area to choose your PNGs, or drag them onto the page.</li>
+              <li>Wait while your browser converts them. Your files stay on your device.</li>
+              <li>When the results appear, choose Download next to each WebP file.</li>
+            </ol>
+            <h3 className="text-lg font-semibold mt-6 mb-2">When should I keep the PNG?</h3>
+            <p className="text-slate-700">
+              Try WebP for website images and compare the downloaded file with the PNG.
+              WebP can be smaller, but it depends on the image. Keep the original PNG if you need
+              an exact copy or your app does not accept WebP.
+            </p>
+            <p className="text-slate-700 mt-3">
+              Starting with a photo instead? Try the{" "}
+              <Link href="/jpg-to-webp" className="text-blue-700 underline">JPG to WebP converter</Link>.
+              Need a PNG from a WebP? Use{" "}
+              <Link href="/webp-to-png" className="text-blue-700 underline">WebP to PNG</Link>.
+            </p>
+          </section>
+        )}
 
         {/* Google AdSense */}
         <div className="w-full max-w-3xl mx-auto mt-16 min-h-[250px] flex items-center justify-center">
