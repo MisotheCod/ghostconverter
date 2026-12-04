@@ -5,6 +5,13 @@ import { Lock, Shield } from "lucide-react";
 import Link from "next/link";
 import ConverterWrapper from "@/components/ConverterWrapper";
 
+// Reproduce with scripts/png-webp-benchmark.cjs.
+const pngWebpSamples = [
+  { name: "Dashboard mockup", dimensions: "1,000 × 640", png: "37,643", webp: "12,390", reduction: "67%" },
+  { name: "Transparent icon", dimensions: "256 × 256", png: "6,685", webp: "4,118", reduction: "38%" },
+  { name: "Textured landscape illustration", dimensions: "900 × 600", png: "771,396", webp: "185,992", reduction: "76%" },
+];
+
 type Props = {
   params: Promise<{ tool: string }>;
 };
@@ -86,7 +93,7 @@ export default async function ToolPage({ params }: Props) {
         </p>
 
         {/* Dynamic Engine */}
-        <div className="max-w-2xl mx-auto">
+        <div id="convert-files" className="max-w-2xl mx-auto scroll-mt-6">
           <ConverterWrapper conversion={conversion} />
         </div>
 
@@ -104,6 +111,40 @@ export default async function ToolPage({ params }: Props) {
               WebP can be smaller, but it depends on the image. Keep the original PNG if you need
               an exact copy or your app does not accept WebP.
             </p>
+            <h3 className="text-lg font-semibold mt-6 mb-2">How much smaller is WebP?</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm text-slate-700">
+                <caption className="caption-top text-left mb-2">Three original test images. Sizes are in bytes.</caption>
+                <thead className="bg-slate-100">
+                  <tr>
+                    <th scope="col" className="p-2">Image</th>
+                    <th scope="col" className="p-2 text-right">PNG</th>
+                    <th scope="col" className="p-2 text-right">WebP</th>
+                    <th scope="col" className="p-2 text-right">Smaller by</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pngWebpSamples.map(({ name, dimensions, png, webp, reduction }) => (
+                    <tr key={name} className="border-b border-slate-200">
+                      <th scope="row" className="p-2 font-medium">
+                        {name}<span className="block text-xs font-normal">{dimensions} px</span>
+                      </th>
+                      <td className="p-2 text-right tabular-nums">{png}</td>
+                      <td className="p-2 text-right tabular-nums">{webp}</td>
+                      <td className="p-2 text-right tabular-nums">{reduction}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-slate-700 mt-3">
+              We tested synthetic images with GhostConverter&apos;s default WebP setting
+              (Chromium 158, browser quality 0.9) without resizing. WebP at this setting
+              can change pixels, so check small text and sharp edges and keep the original if
+              you need it. Your results depend on your image, its starting compression, and
+              your browser. Some WebP files may not be smaller.
+            </p>
+            <p className="mt-3"><a href="#convert-files" className="font-semibold text-blue-700 underline">Try it with your own PNG</a></p>
             <p className="text-slate-700 mt-3">
               Starting with a photo instead? Try the{" "}
               <Link href="/jpg-to-webp" className="text-blue-700 underline">JPG to WebP converter</Link>.
